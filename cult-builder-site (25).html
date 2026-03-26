@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>POST-SOVIET CULT BUILDER</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;1,300&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 100%; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+body { background: #000; color: #F5F0E8; cursor: url('Asset 7@4x.png') 20 20, auto; }
+
+/* ── HERO ── */
+#hero {
+  width: 100%;
+  height: 100vh;
+  background: #000;
+  display: flex;
+  overflow: hidden;
+  position: relative;
+}
+
+#hero-left {
+  flex: 0 0 55%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 0 2rem 2.5rem 2.5rem;
+  z-index: 2;
+}
+
+.hero-title {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-style: italic;
+  font-weight: normal;
+  color: #fff;
+  line-height: 0.88;
+  letter-spacing: -0.02em;
+  text-shadow: 0 0 20px rgba(255,255,255,0.6), 0 0 50px rgba(255,255,255,0.3), 0 0 90px rgba(255,255,255,0.15);
+}
+.hero-title .l1 { display: block; font-size: clamp(2rem, 7.15vw, 7.15vw); text-transform: uppercase; transform: scaleX(0.45); transform-origin: left center; white-space: nowrap; }
+.hero-title .l2 { display: block; font-size: clamp(4rem, 14.3vw, 14.3vw); text-transform: uppercase; }
+.hero-title .l3 { display: block; font-size: clamp(2rem, 7.15vw, 7.15vw); text-transform: uppercase; transform: scaleX(0.45); transform-origin: left center; white-space: nowrap; }
+
+#hero-right {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 85%;
+  height: 100%;
+  z-index: 0;
+}
+#hero-right video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  opacity: 0.5;
+}
+
+/* ── FLOATING IMAGES ── */
+.float-img {
+  position: absolute;
+  cursor: grab;
+  user-select: none;
+  z-index: 20;
+}
+.float-img:active { cursor: grabbing; }
+.float-img img {
+  display: block;
+  width: 40px;
+  height: auto;
+}
+
+/* ── PAGE WRAPPER for absolute float layer ── */
+#page-wrap {
+  position: relative;
+  min-height: 100vh;
+}
+#content {
+  background: #0A0A0A;
+  color: #F5F0E8;
+  position: relative;
+}
+
+#about {
+  padding: 7rem 5vw 5rem;
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 5rem;
+  align-items: start;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  max-width: 1300px;
+  position: relative;
+  z-index: 2;
+}
+
+.about-body h2 {
+  font-family: Georgia, serif;
+  font-weight: normal;
+  font-style: italic;
+  font-size: clamp(1.6rem, 2.8vw, 2.6rem);
+  line-height: 1.2;
+  color: #F5F0E8;
+  margin-bottom: 1.8rem;
+}
+
+.about-body p {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 0.92rem;
+  line-height: 1.85;
+  color: rgba(245,240,232,0.55);
+  margin-bottom: 1rem;
+}
+
+#game-section {
+  padding: 5rem 5vw 8rem;
+  max-width: 1300px;
+  position: relative;
+  z-index: 2;
+}
+
+#controls-bar {
+  display: flex;
+  border: 1px solid rgba(255,255,255,0.12);
+  border-bottom: none;
+}
+#controls-bar a, #music-btn {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(245,240,232,0.35);
+  text-decoration: none;
+  padding: 9px 18px;
+  border-right: 1px solid rgba(255,255,255,0.08);
+  cursor: pointer;
+  transition: all 0.2s;
+  user-select: none;
+  background: transparent;
+  border-top: none; border-bottom: none; border-left: none;
+  display: inline-block;
+}
+#controls-bar a:hover, #music-btn:hover { color: #F5F0E8; background: rgba(255,255,255,0.04); }
+#controls-bar a[disabled] { opacity: 0.2; pointer-events: none; }
+.cb-spacer { flex: 1; }
+#music-btn { border-left: 1px solid rgba(255,255,255,0.08); border-right: none; }
+#music-btn.playing { color: #E8621A; }
+
+#outerContainer {
+  border: 1px solid rgba(255,255,255,0.12);
+  height: 90vh;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255,255,255,0.1) transparent;
+}
+#outerContainer::-webkit-scrollbar { width: 3px; }
+#outerContainer::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); }
+
+#story { padding: 3rem 3rem 4rem; }
+
+.header {
+  padding-bottom: 2rem;
+  margin-bottom: 2rem;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+#story .story-title {
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-weight: normal;
+  font-size: 1.4rem;
+  color: rgba(245,240,232,0.9);
+  line-height: 1.2;
+  text-shadow: 0 0 10px rgba(255,255,255,0.7), 0 0 25px rgba(255,255,255,0.35), 0 0 50px rgba(255,255,255,0.15);
+}
+
+#story h2.byline {
+  font-family: Arial, Helvetica, sans-serif;
+  font-weight: normal;
+  font-size: 0.72rem;
+  color: rgba(245,240,232,0.25);
+  margin-top: 0.5rem;
+}
+
+#story p {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 0.92rem;
+  line-height: 1.9;
+  color: rgba(245,240,232,0.6);
+  margin-bottom: 0.9rem;
+}
+#story p.choice { margin: 0.25rem 0; padding-left: 1.2rem; position: relative; }
+#story p.choice::before { content: '—'; position: absolute; left: 0; color: rgba(245,240,232,0.2); }
+#story p:first-of-type.choice { padding-top: 1rem; }
+#story .choice a { font-family: Arial, Helvetica, sans-serif; font-size: 0.88rem; color: rgba(245,240,232,0.5); text-decoration: none; border-bottom: 1px solid rgba(245,240,232,0.15); transition: all 0.2s; }
+#story .choice a:hover { color: #F5F0E8; border-bottom-color: rgba(245,240,232,0.5); }
+#story .choice .unclickable { font-family: Arial, Helvetica, sans-serif; font-size: 0.88rem; color: rgba(245,240,232,0.2); cursor: not-allowed; }
+#story strong { color: #F5F0E8; font-weight: bold; }
+#story img { display: block; margin: 1.5rem 0; max-width: 100%; }
+#story .hide { opacity: 0; }
+#story .invisible { display: none; }
+#story > * { transition: opacity 0.9s ease; opacity: 1; }
+.end { font-style: italic !important; color: rgba(245,240,232,0.25) !important; font-size: 0.8rem !important; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 2rem; }
+
+footer {
+  background: #0A0A0A;
+  border-top: 1px solid rgba(255,255,255,0.08);
+  padding: 2rem 5vw;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  position: relative;
+  z-index: 2;
+}
+footer p { font-family: Arial, Helvetica, sans-serif; font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(245,240,232,0.2); }
+footer a { color: rgba(245,240,232,0.3); text-decoration: none; }
+footer a:hover { color: #F5F0E8; }
+</style>
+</head>
+<body>
+
+<audio id="bg-music" loop>
+  <source src="CULt_Misic.mp3" type="audio/mpeg">
+</audio>
+
+<div id="page-wrap">
+<div id="float-layer"></div>
+
+<!-- HERO -->
+<section id="hero">
+  <div id="hero-left">
+    <div class="hero-title">
+      <span class="l1">Post-Soviet</span>
+      <span class="l2">Cult</span>
+      <span class="l3">Builder</span>
+    </div>
+  </div>
+  <div id="hero-right">
+    <video autoplay muted loop playsinline>
+      <source src="CULt OKAY.mp4" type="video/mp4">
+    </video>
+  </div>
+</section>
+
+<!-- DARK CONTENT -->
+<div id="content">
+  <div id="float-layer"></div>
+
+  <section id="about">
+    <div></div>
+    <div class="about-body">
+      <h2>Faith, Control & the Collapse of Everything</h2>
+      <p>The Soviet period created a unique spiritual vacuum. While the state promoted atheism, people's need for meaning, healing, and transcendence only grew — especially as the communist dream began to unravel. Into that void came prophets, healers, and self-declared gods.</p>
+      <p>This is a textual game built with Inkle. Each path leads through a real historical movement — from underground sects hiding beneath floorboards to TV psychics charging water through the screen, from peasants who declared themselves God to engineers who promised to resurrect the dead for a fee.</p>
+      <p>Make your choices. See where belief leads.</p>
+    </div>
+  </section>
+
+  <section id="game-section">
+    <div id="controls-bar">
+      <a id="rewind">restart</a>
+      <a id="save">save</a>
+      <a id="reload">load</a>
+      <span class="cb-spacer"></span>
+      <button id="music-btn" onclick="toggleMusic()">♪ music</button>
+    </div>
+    <div id="outerContainer">
+      <div id="story">
+        <div class="header">
+          <h1 class="story-title">Post-Soviet<br>Cult<br>Builder</h1>
+          <h2 class="byline"></h2>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Kseniia Proidisvet · HfK Bremen · 2026</p>
+    <p><a href="https://www.inklestudios.com/ink">Written in Ink</a></p>
+  </footer>
+</div><!-- end page-wrap -->
+</div><!-- end content -->
+
+<script src="ink.js"></script>
+<script src="NewGameFile.js"></script>
+<script>
+// ── MUSIC: start as early as possible ──
+var _audio = document.getElementById('bg-music');
+var _btn   = document.getElementById('music-btn');
+function tryPlay() {
+  _audio.play().then(function() {
+    _btn.textContent = '♪ on'; _btn.classList.add('playing');
+  }).catch(function(){});
+}
+tryPlay();
+document.addEventListener('click',   function s(){ if(_audio.paused) tryPlay(); document.removeEventListener('click',s); },   {once:true});
+document.addEventListener('keydown',  function s(){ if(_audio.paused) tryPlay(); document.removeEventListener('keydown',s); }, {once:true});
+
+function toggleMusic() {
+  if (_audio.paused) {
+    _audio.play().then(function(){ _btn.textContent='♪ on'; _btn.classList.add('playing'); }).catch(function(){});
+  } else {
+    _audio.pause(); _btn.textContent='♪ music'; _btn.classList.remove('playing');
+  }
+}
+
+// ── FLOATING IMAGES ──
+var imgFiles = [
+  'Asset 1@4x.png','Asset 2@4x.png','Asset 4@4x.png',
+  'Asset 5@4x.png','Asset 6@4x.png','Asset 7@4x.png'
+];
+
+function spawnFloatImages() {
+  var layer   = document.getElementById('float-layer');
+  var hero    = document.getElementById('hero');
+  var content = document.getElementById('content');
+  var game    = document.getElementById('game-section');
+  var about   = document.getElementById('about');
+
+  layer.innerHTML = '';
+  layer.style.cssText = 'position:fixed;inset:0;pointer-events:none;z-index:20;';
+
+  imgFiles.forEach(function(src, i) {
+    var wrap = document.createElement('div');
+    wrap.className = 'float-img';
+    wrap.style.pointerEvents = 'all';
+
+    var img = document.createElement('img');
+    img.src = src;
+    img.draggable = false;
+    wrap.appendChild(img);
+
+    var x, y, tries = 0;
+    do {
+      x = 20 + Math.random() * (window.innerWidth  - 80);
+      y = 20 + Math.random() * (window.innerHeight - 80);
+      tries++;
+    } while (tries < 30);
+
+    // random rotation -25 to +25 deg
+    var rot = (Math.random() * 50 - 25).toFixed(1);
+    wrap.style.cssText += 'left:'+x+'px;top:'+y+'px;transform:rotate('+rot+'deg);';
+
+    // drag
+    wrap.addEventListener('mousedown', function(e) {
+      e.preventDefault();
+      var r  = wrap.getBoundingClientRect();
+      var ox = e.clientX - r.left;
+      var oy = e.clientY - r.top;
+      wrap.style.zIndex = 99;
+      wrap.style.cursor = 'grabbing';
+      function onMove(e) {
+        wrap.style.left = (e.clientX - ox) + 'px';
+        wrap.style.top  = (e.clientY - oy) + 'px';
+      }
+      function onUp() {
+        wrap.style.cursor = 'grab';
+        wrap.style.zIndex = 20;
+        document.removeEventListener('mousemove', onMove);
+        document.removeEventListener('mouseup', onUp);
+      }
+      document.addEventListener('mousemove', onMove);
+      document.addEventListener('mouseup', onUp);
+    });
+
+    layer.appendChild(wrap);
+  });
+}
+
+function isBlocked(x, y, gT, gB, aT, aB) {
+  // block game area + about text area (with padding)
+  var pad = 60;
+  var inGame  = y > gT - pad && y < gB + pad;
+  var inAbout = y > aT - pad && y < aB + pad;
+  return inGame || inAbout;
+}
+
+window.addEventListener('load', spawnFloatImages);
+
+// ── INK STORY ──
+(function() {
+  if (typeof storyContent === 'undefined') {
+    document.getElementById('story').innerHTML += '<p style="font-style:italic;opacity:0.35;font-size:0.85rem;">Add NewGameFile.js to load the story.</p>';
+    return;
+  }
+  var story   = new inkjs.Story(storyContent);
+  var savePoint = '';
+  var storyEl = document.getElementById('story');
+  var scrollEl= document.getElementById('outerContainer');
+
+  (story.globalTags||[]).forEach(function(tag){
+    var s=splitTag(tag);
+    if(s&&s.prop==='author'){var b=document.querySelector('.byline');if(b)b.innerHTML='by '+s.val;}
+  });
+
+  savePoint = story.state.toJson();
+  run(true);
+
+  function run(first) {
+    var delay=0, prevBottom=first?0:bottomY();
+    while(story.canContinue){
+      var text=story.Continue(), tags=story.currentTags, classes=[];
+      tags.forEach(function(t){
+        var s=splitTag(t); if(s) s.prop=s.prop.toUpperCase();
+        if(t==='CLEAR'||t==='RESTART'){removeAll('p');removeAll('img');setVisible('.header',false);if(t==='RESTART'){restart();return;}}
+        else if(s&&s.prop==='CLASS'){classes.push(s.val);}
+        else if(s&&s.prop==='IMAGE'){var im=document.createElement('img');im.src=s.val;storyEl.appendChild(im);reveal(delay,im);delay+=200;}
+        else if(s&&s.prop==='AUDIO'){new Audio(s.val).play();}
+        else if(s&&s.prop==='AUDIOLOOP'){var al=new Audio(s.val);al.loop=true;al.play();}
+      });
+      if(!text.trim())continue;
+      var p=document.createElement('p');p.innerHTML=text;
+      classes.forEach(function(c){p.classList.add(c);});
+      storyEl.appendChild(p);reveal(delay,p);delay+=200;
+    }
+    story.currentChoices.forEach(function(choice){
+      var ctags=choice.tags||[],cc=[],clickable=true;
+      ctags.forEach(function(ct){var cs=splitTag(ct);if(cs)cs.prop=cs.prop.toUpperCase();if(ct.toUpperCase()==='UNCLICKABLE')clickable=false;if(cs&&cs.prop==='CLASS')cc.push(cs.val);});
+      var cp=document.createElement('p');cp.classList.add('choice');
+      cc.forEach(function(c){cp.classList.add(c);});
+      cp.innerHTML=clickable?'<a href="#">'+choice.text+'</a>':'<span class="unclickable">'+choice.text+'</span>';
+      storyEl.appendChild(cp);reveal(delay,cp);delay+=200;
+      if(clickable){cp.querySelector('a').addEventListener('click',function(e){
+        e.preventDefault();storyEl.style.height=bottomY()+'px';removeAll('.choice');
+        story.ChooseChoiceIndex(choice.index);savePoint=story.state.toJson();run(false);
+      });}
+    });
+    storyEl.style.height='';
+    if(!first)scrollDown(prevBottom);
+  }
+
+  function restart(){story.ResetState();setVisible('.header',true);savePoint=story.state.toJson();run(true);scrollEl.scrollTo(0,0);}
+  function reveal(d,el){if(window.matchMedia('(prefers-reduced-motion: no-preference)').matches){el.classList.add('hide');setTimeout(function(){el.classList.remove('hide');},d);}}
+  function scrollDown(prev){
+    if(!window.matchMedia('(prefers-reduced-motion: no-preference)').matches)return;
+    var target=Math.min(prev,scrollEl.scrollHeight-scrollEl.clientHeight);
+    var start=scrollEl.scrollTop,dur=300+300*(target-start)/100,t0=null;
+    (function step(t){if(!t0)t0=t;var p=(t-t0)/dur,l=3*p*p-2*p*p*p;scrollEl.scrollTo(0,(1-l)*start+l*target);if(p<1)requestAnimationFrame(step);})(performance.now());
+  }
+  function bottomY(){var l=storyEl.lastElementChild;return l?l.offsetTop+l.offsetHeight:0;}
+  function removeAll(sel){storyEl.querySelectorAll(sel).forEach(function(el){el.parentNode.removeChild(el);});}
+  function setVisible(sel,vis){storyEl.querySelectorAll(sel).forEach(function(el){vis?el.classList.remove('invisible'):el.classList.add('invisible');});}
+  function splitTag(tag){var i=tag.indexOf(':');return i>=0?{prop:tag.slice(0,i).trim(),val:tag.slice(i+1).trim()}:null;}
+
+  document.getElementById('rewind').addEventListener('click',function(){removeAll('p');removeAll('img');setVisible('.header',false);restart();});
+  document.getElementById('save').addEventListener('click',function(){try{localStorage.setItem('cult-save',savePoint);}catch(e){}});
+  document.getElementById('reload').addEventListener('click',function(){removeAll('p');removeAll('img');try{var s=localStorage.getItem('cult-save');if(s)story.state.LoadJson(s);}catch(e){}run(true);});
+})();
+</script>
+</body>
+</html>
